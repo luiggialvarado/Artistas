@@ -54,6 +54,7 @@ nav {
 
 nav a {
   color: red;
+  white-space: nowrap; /* "Green Day" no se parte en dos líneas */
   margin: 0 15px;
   text-decoration: none;
 }
@@ -147,9 +148,8 @@ img {
   width: 100%;
   max-width: 500px;
   border-radius: 10px;
-  margin: 20px 20px;
-  justify-content: center;
-  padding: auto;
+  display: block;
+  margin: 20px auto; /* centrada y sin salirse de la caja */
 }
 
 .bio p {
@@ -182,8 +182,11 @@ img {
 /* modificacion para que quede en horizontal */
 nav ul {
   display: flex;
+  flex-wrap: wrap; /* en móvil los enlaces bajan de línea en vez de salirse */
+  justify-content: center;
   list-style-type: none;
-  gap: 20px;
+  gap: 10px 20px;
+  padding: 0;
 }
 
 /* quitar subrayado a ver en youtube y ver biografia */
@@ -203,4 +206,21 @@ table {
 }
 td {
   padding: 5px;
+}
+
+/* El vídeo nunca más ancho que la pantalla (en móvil se salía) */
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* En móvil la tabla de discografía no cabía: letra y relleno algo menores */
+@media (max-width: 480px) {
+  table {
+    border-collapse: collapse;
+    font-size: 0.85rem;
+  }
+  td {
+    padding: 3px;
+  }
 }
